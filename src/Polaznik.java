@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public class Polaznik {
+public class Polaznik implements Comparable<Polaznik> {
     private String ime;
     private String prezime;
     private String email;
@@ -42,5 +42,11 @@ public class Polaznik {
     @Override
     public int hashCode() {
         return Objects.hashCode(email);
+    }
+
+    // Comparable za TreeSet - sortiranje po e-mailu
+    @Override
+    public int compareTo(Polaznik other) {
+        return this.email.compareToIgnoreCase(other.email);
     }
 }
